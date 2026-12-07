@@ -765,6 +765,43 @@
     });
   }
 
+  /* ------------------------------ anchor settle ---------------------------- */
+  // The hero inspector changes height as the auto-cycle moves between berries,
+  // and the canvas/fonts settle after the browser's first hash jump. Both can
+  // leave an in-page target a little off, so re-align once scrolling has ended.
+  function settleAnchor(hash) {
+    if (!hash || hash === '#' || hash === '#top' || userScrolled) return;
+    const el = document.querySelector(hash);
+    if (!el) return;
+    const nav = document.getElementById('nav');
+    const offset = (nav ? nav.offsetHeight : 76) + 20;
+    if (Math.abs(Math.round(el.getBoundingClientRect().top) - offset) > 8) {
+      el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+  }
+
+  let userScrolled = false;
+
+  function watchAnchor(hash) {
+    if (!hash || hash === '#' || hash === '#top') return;
+    const onEnd = () => settleAnchor(hash);
+    if ('onscrollend' in window) window.addEventListener('scrollend', onEnd, { once: true });
+    [300, 900, 1700].forEach(ms => setTimeout(() => settleAnchor(hash), ms));
+  }
+
+  function initAnchors() {
+    ['wheel', 'touchstart', 'keydown'].forEach(type =>
+      window.addEventListener(type, () => { userScrolled = true; }, { passive: true }));
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) watchAnchor(a.getAttribute('href'));
+    });
+    if (location.hash && location.hash !== '#top') {
+      if (document.readyState === 'complete') watchAnchor(location.hash);
+      else window.addEventListener('load', () => watchAnchor(location.hash));
+    }
+  }
+
   /* --------------------------------- nav ---------------------------------- */
   function initNav() {
     const nav = document.getElementById('nav');
@@ -781,7 +818,8 @@
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     links.addEventListener('click', e => {
-      if (e.target.closest('a')) {
+      const a = e.target.closest('a');
+      if (a) {
         links.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       }
@@ -857,6 +895,7 @@
   /* --------------------------------- boot --------------------------------- */
   buildCards();
   initFilters();
+  initAnchors();
   initNav();
   initReveal();
   layout();

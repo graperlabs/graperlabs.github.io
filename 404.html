@@ -1,1 +1,48 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>페이지를 찾을 수 없습니다 | 그레이퍼랩스</title><style>body{font:16px/1.8 system-ui,sans-serif;background:#f7f5f0;color:#20221e;max-width:680px;margin:15vh auto;padding:24px}h1{font-size:30px}a{color:#7133ac}</style></head><body><p>GRAPER LABS / 404</p><h1>페이지를 찾을 수 없습니다.</h1><p>주소를 확인하거나 홈페이지에서 다시 찾아주세요.</p><a href="/">홈페이지로 돌아가기</a> · <a href="/notices/">전자공고</a></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08070d">
+<title>페이지를 찾을 수 없습니다 | 그레이퍼랩스</title>
+<style>
+  :root{--bg:#08070d;--ink:#f5f2fb;--ink-2:#c9c2dd;--muted:#8d85a6;--line:rgba(255,255,255,.12);--magenta:#d637d9;--coral:#ea517d}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:28px;
+    background:
+      radial-gradient(900px 600px at 78% -10%,rgba(150,43,231,.22),transparent 64%),
+      radial-gradient(800px 600px at 6% 100%,rgba(234,81,125,.12),transparent 62%),
+      #08070d;
+    color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:16px;line-height:1.8;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+  }
+  main{width:100%;max-width:660px;padding:44px 38px;border:1px solid var(--line);border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    box-shadow:0 40px 100px -60px #000}
+  p.kicker{margin:0 0 26px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted)}
+  h1{margin:0 0 14px;font-size:clamp(28px,6vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.15;
+    background:linear-gradient(94deg,#f5f2fb 0%,#e9d7ff 40%,#d9a8f5 74%,#e85096 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lead{margin:0 0 30px;color:var(--muted);font-size:14.5px}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;color:var(--ink-2);
+    border:1px solid var(--line);font-size:13px;font-weight:500;text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+  a.primary{color:#fff;border-color:rgba(214,55,217,.45);background:linear-gradient(135deg,rgba(151,43,231,.3),rgba(234,81,125,.15))}
+  a:hover{color:#fff;border-color:rgba(214,55,217,.7);background:rgba(255,255,255,.05)}
+</style>
+</head>
+<body>
+  <main>
+    <p class="kicker">GRAPER LABS / 404</p>
+    <h1>페이지를 찾을 수 없습니다.</h1>
+    <p class="lead">주소를 확인하거나 홈페이지에서 다시 찾아주세요.</p>
+    <nav aria-label="이동">
+      <a class="primary" href="/">홈페이지로 돌아가기</a>
+      <a href="/notices/">전자공고</a>
+    </nav>
+  </main>
+</body>
+</html>
